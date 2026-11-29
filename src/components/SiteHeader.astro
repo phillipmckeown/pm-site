@@ -1,0 +1,23 @@
+---
+interface Props { current?: 'work' | 'projects' | 'now' | 'about' }
+const { current } = Astro.props;
+const links = [
+  { key: 'work', label: 'Work', href: '/work/' },
+  { key: 'projects', label: 'Projects', href: '/projects/' },
+  { key: 'now', label: 'Now', href: '/now/' },
+  { key: 'about', label: 'About', href: '/about/' },
+] as const;
+---
+<header class="pm-header site-header">
+  <a href="/" class="pm-header__mark">
+    <span class="pm-header__mono" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path fill-rule="evenodd" d="M6 6H26V21H11V26H6Z M11 11V16H21V11Z"></path></svg>
+    </span>
+  
+  </a>
+  <nav class="pm-header__nav" aria-label="Main">
+    {links.map((l) => (
+      <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+</header>

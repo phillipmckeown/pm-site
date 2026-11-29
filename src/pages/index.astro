@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostRow from '../components/PostRow.astro';
+import NowLog from '../components/NowLog.astro';
+import Media from '../components/Media.astro';
+import { getProjects, getPosts } from '../lib/site';
+
+const work = (await getProjects('work')).slice(0, 3);
+const side = (await getProjects('project')).slice(0, 3);
+const passions = (await getProjects('passion')).slice(0, 3);
+const posts = (await getPosts()).slice(0, 3);
+---
+<Base>
+  <div style="position: relative;">
+    <div class="site-container site-intro site-intro--art" style="position: relative; z-index: 1;">
+      <span class="pm-label site-muted">Experience Design · Madison College</span>
+      <h1 class="display-xl">Phillip McKeown</h1>
+      <p class="lede">I teach people to design experiences, and I build a few of my own.</p>
+      <div class="pm-row">
+        <a href="/work/" class="pm-btn pm-btn--primary">View my work <span class="pm-arrow" aria-hidden="true">→</span></a>
+        <a href="/about/" class="pm-btn pm-btn--secondary">About me</a>
+      </div>
+    </div>
+    <!-- npm run illustrate -- --type hero --seed 21 --out public/images/home-intro.svg -->
+    <div class="site-intro-art" aria-hidden="true">
+      <img src="/images/home-intro.svg" alt="" />
+    </div>
+  </div>
+
+  <section class="site-container site-section">
+    <SectionHeader index="01 / WORK" tone="work" title="Teaching, curriculum and case studies"
+      desc="What I make for my students and my department at Madison College."
+      action={{ label: 'All work', href: '/work/' }} />
+    {work.length > 0 && <div class="site-cards">{work.map((p) => <ProjectCard project={p} />)}</div>}
+    {posts.length > 0 && (
+      <div style={work.length > 0 ? "margin-top: var(--space-12);" : ""}>
+        <h3 class="h3" style="margin: 0 0 var(--space-4);">Recent writing</h3>
+        <div class="site-list">{posts.map((p) => <PostRow post={p} />)}</div>
+      </div>
+    )}
+  </section>
+
+  {side.length > 0 && (
+    <section class="site-container site-section">
+      <SectionHeader index="02 / SIDE PROJECTS" tone="project" title="Things I build on the side"
+        desc="Brand work, small tools and print, mostly for community groups."
+        action={{ label: 'All projects', href: '/projects/' }} />
+      <div class="site-cards">{side.map((p) => <ProjectCard project={p} />)}</div>
+    </section>
+  )}
+
+  <section class="site-container site-section">
+    <SectionHeader index="03 / NOW" title="What I'm working on" action={{ label: 'The full log', href: '/now/' }} />
+    <NowLog limit={4} />
+  </section>
+
+  {passions.length > 0 && (
+    <section class="site-container site-section">
+      <SectionHeader index="04 / PASSIONS" tone="passion" title="Riding, trails and the people around them"
+        action={{ label: 'All passions', href: '/projects/?show=passion' }} />
+      <div class="site-cards">{passions.map((p) => <ProjectCard project={p} />)}</div>
+    </section>
+  )}
+</Base>

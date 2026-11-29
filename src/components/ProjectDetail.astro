@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Tag from './Tag.astro';
+import FactList from './FactList.astro';
+import Media from './Media.astro';
+import { CATEGORY, headlineClass, projectUrl, type Project } from '../lib/site';
+import { generatedCoverUrl } from '../lib/cover';
+
+interface Props { project: Project; next?: Project }
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const back = d.category === 'work' ? { href: '/work/', label: 'All work' } : { href: '/projects/', label: 'All projects' };
+---
+<Base title={d.title} description={d.summary} current={d.category === 'work' ? 'work' : 'projects'}>
+  <article>
+    <div class="site-container site-intro site-intro--tight">
+      <a href={back.href} class="pm-btn pm-btn--text" style="align-self: flex-start;"><span aria-hidden="true">←</span> {back.label}</a>
+      <div class="pm-card__tags">
+        <Tag category={d.category} />
+        {d.topics.map((t) => <Tag topic={t} />)}
+      </div>
+      <h1 class={headlineClass(d.headline)}>{d.title}</h1>
+      <p class="lede">{d.lede ?? d.summary}</p>
+      {d.facts && <FactList facts={d.facts} />}
+    </div>
+    <div class="site-container" style="padding-top: var(--space-12);">
+      <Media src={d.cover} alt={d.coverAlt} fallback={generatedCoverUrl(project)} eager />
+    </div>
+    <div class="site-container">
+      <div class:list={['site-prose', 'site-case', `site-case--${d.category}`]}><Content /></div>
+    </div>
+    {next && (
+      <div class="site-container site-section site-pager">
+        <a href={projectUrl(next)} class="pm-card">
+          <span class="pm-label site-muted">Next {CATEGORY[next.data.category].label.toLowerCase()} · {next.data.code}</span>
+          <span class="pm-card__title" style="font-size: 28px; line-height: 34px;"><span>{next.data.title}</span><span class="pm-arrow" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    )}
+  </article>
+</Base>

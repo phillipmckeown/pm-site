@@ -1,0 +1,10 @@
+---
+import { CATEGORY, type Category } from '../lib/site';
+interface Props { category?: Category; topic?: string }
+const { category, topic } = Astro.props;
+---
+{category ? (
+  <span class:list={['pm-tag', CATEGORY[category].tag]}>{CATEGORY[category].label}</span>
+) : (
+  <span class="pm-tag pm-tag--topic">{topic}</span>
+)}

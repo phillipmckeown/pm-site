@@ -1,0 +1,29 @@
+---
+import { SITE } from '../lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="site-container site-footer__inner">
+    <span class="pm-meta">© {year} {SITE.name}</span>
+    <div class="pm-row" style="gap: var(--space-6);">
+      <a href={`mailto:${SITE.email}`} class="pm-link small">Email</a>
+      <a href={SITE.linkedin} class="pm-link small">LinkedIn</a>
+      <a href="/rss.xml" class="pm-link small">RSS</a>
+      <button type="button" class="pm-btn pm-btn--text site-theme-toggle" data-theme-toggle>Dark theme</button>
+    </div>
+  </div>
+</footer>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+  const label = () => {
+    if (btn) btn.textContent = root.dataset.theme === 'dark' ? 'Light theme' : 'Dark theme';
+  };
+  label();
+  btn?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('pm-theme', next); } catch {}
+    label();
+  });
+</script>

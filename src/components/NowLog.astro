@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { limit?: number }
+const { limit } = Astro.props;
+const all = await getCollection('now');
+const items = typeof limit === 'number' ? all.slice(0, limit) : all;
+---
+<ul class="pm-now">
+  {items.map(({ data: n }) => {
+    const active = n.status === 'In progress';
+    return (
+      <li class="pm-now__item">
+        <span class="pm-now__date">{n.date}</span>
+        <p class="pm-now__text"><strong>{n.lead}</strong> {n.text}</p>
+        <span class:list={['pm-now__status', active && 'pm-now__status--active']}>
+          {active && <span class="pm-dot" aria-hidden="true"></span>}
+          {n.status}
+        </span>
+      </li>
+    );
+  })}
+</ul>

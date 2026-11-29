@@ -1,0 +1,29 @@
+---
+// Filter buttons for a list. Without JavaScript every item stays visible.
+interface Props { name: string; target: string; attr: string; options: { label: string; value: string }[] }
+const { name, target, attr, options } = Astro.props;
+---
+<div class="pm-row site-filter-group" role="group" aria-label={name} data-filter-target={target} data-filter-attr={attr} hidden>
+  <button type="button" class="pm-btn pm-btn--secondary site-filter" aria-pressed="true" data-value="">All</button>
+  {options.map((o) => (
+    <button type="button" class="pm-btn pm-btn--secondary site-filter" aria-pressed="false" data-value={o.value}>{o.label}</button>
+  ))}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter-target]').forEach((group) => {
+    const list = document.querySelector(group.dataset.filterTarget!);
+    const attr = group.dataset.filterAttr!;
+    if (!list) return;
+    group.hidden = false;
+    const buttons = group.querySelectorAll<HTMLButtonElement>('button');
+    const apply = (value: string) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+      list.querySelectorAll<HTMLElement>(`[${attr}]`).forEach((el) => {
+        el.hidden = value !== '' && el.getAttribute(attr) !== value;
+      });
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.value ?? '')));
+    const initial = new URLSearchParams(location.search).get('show');
+    if (initial && [...buttons].some((b) => b.dataset.value === initial)) apply(initial);
+  });
+</script>

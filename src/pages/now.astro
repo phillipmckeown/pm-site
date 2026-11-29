@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import NowLog from '../components/NowLog.astro';
+import { getCollection } from 'astro:content';
+const [latest] = await getCollection('now');
+const updated = latest?.data.date ?? '';
+---
+<Base title="Now" current="now" description="What Phillip McKeown is working on this month, across teaching, side projects and riding.">
+  <div class="site-container site-intro">
+    <span class="pm-tag pm-tag--now" style="align-self: flex-start;"><span class="pm-dot" aria-hidden="true"></span>Updated {updated}</span>
+    <h1 class="display">What I'm working on</h1>
+    <p class="lede">A running log across teaching, side projects and riding, newest first.</p>
+  </div>
+  <section class="site-container site-section">
+    <SectionHeader index="03 / NOW" title="This year" />
+    <NowLog />
+  </section>
+</Base>

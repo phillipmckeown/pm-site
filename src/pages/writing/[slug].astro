@@ -1,0 +1,59 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tag from '../../components/Tag.astro';
+import Media from '../../components/Media.astro';
+import { getPosts, headlineClass, postUrl, proseDate, readingTime } from '../../lib/site';
+import { generatedCoverUrl } from '../../lib/cover';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+const { post, newer, older } = Astro.props;
+const d = post.data;
+const generated = generatedCoverUrl(post);
+const { Content } = await render(post);
+---
+<Base title={d.title} description={d.dek} current="work">
+  <article>
+    <div class="site-container site-intro site-intro--tight">
+      <a href="/work/" class="pm-btn pm-btn--text" style="align-self: flex-start;"><span aria-hidden="true">←</span> All work</a>
+      <div class="pm-card__tags">
+        <Tag category="work" />
+        <Tag topic={d.type} />
+        {d.topics.map((t) => <Tag topic={t} />)}
+      </div>
+      <h1 class={headlineClass(d.headline)}>{d.title}</h1>
+      <p class="lede">{d.dek}</p>
+      <span class="pm-meta"><time datetime={d.date.toISOString()}>{proseDate(d.date)}</time> · {readingTime(post.body)} read</span>
+    </div>
+    {(d.cover || generated) && (
+      <div class="site-container" style="padding-top: var(--space-12);">
+        <Media src={d.cover} alt={d.coverAlt} fallback={generated} eager />
+      </div>
+    )}
+    <div class="site-container" style="padding-top: var(--space-12);">
+      <div class="site-prose"><Content /></div>
+    </div>
+    {(older || newer) && (
+      <div class="site-container site-section site-pager">
+        {older && (
+          <a href={postUrl(older)} class="pm-card">
+            <span class="pm-label site-muted"><span aria-hidden="true">←</span> Previous</span>
+            <span class="pm-card__title">{older.data.title}</span>
+          </a>
+        )}
+        {newer && (
+          <a href={postUrl(newer)} class="pm-card">
+            <span class="pm-label site-muted">Next <span aria-hidden="true">→</span></span>
+            <span class="pm-card__title">{newer.data.title}</span>
+          </a>
+        )}
+      </div>
+    )}
+  </article>
+</Base>

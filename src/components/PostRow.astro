@@ -1,0 +1,19 @@
+---
+import Tag from './Tag.astro';
+import { labelDate, postUrl, readingTime, type Post } from '../lib/site';
+interface Props { post: Post; showDek?: boolean }
+const { post, showDek = false } = Astro.props;
+const d = post.data;
+---
+<a href={postUrl(post)} class="site-row" data-type={d.type}>
+  <span class="pm-meta">{labelDate(d.date)}</span>
+  <span class="site-row__main">
+    <span class="site-row__head">
+      <span class="site-row__title">{d.title}</span>
+      <Tag topic={d.type} />
+      {d.draft && <span class="pm-tag pm-tag--now">Draft</span>}
+    </span>
+    {showDek && <span class="small site-muted">{d.dek}</span>}
+  </span>
+  <span class="pm-meta">{readingTime(post.body)}</span>
+</a>

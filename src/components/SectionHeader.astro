@@ -1,0 +1,24 @@
+---
+// The opener for every page section: a numbered mono index, a title and an
+// optional description, under a full-width ink rule.
+interface Props {
+  index: string; // e.g. "01 / WORK"
+  title: string;
+  desc?: string;
+  tone?: 'work' | 'project' | 'passion';
+  action?: { label: string; href: string };
+  level?: 'h1' | 'h2';
+}
+const { index, title, desc, tone, action, level = 'h2' } = Astro.props;
+const Heading = level;
+---
+<header class="pm-section-head">
+  <span class:list={['pm-section-head__index', tone && `pm-section-head__index--${tone}`]}>{index}</span>
+  <Heading class="pm-section-head__title">{title}</Heading>
+  {desc && <p class="pm-section-head__desc">{desc}</p>}
+  {action && (
+    <a href={action.href} class="pm-btn pm-btn--text pm-section-head__action">
+      {action.label} <span class="pm-arrow" aria-hidden="true">→</span>
+    </a>
+  )}
+</header>

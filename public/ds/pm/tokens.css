@@ -1,0 +1,88 @@
+/* Phillip McKeown — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface-000: #ebe5d8;
+  --surface-100: #f6f2ea;
+  --surface-200: #e4decf;
+  --line: #cbc3b1;
+  --line-strong: #7a7262;
+  --grid-dot: #c9c1ae;
+  --ink: #22201c;
+  --ink-muted: #57514a;
+  --ink-inverse: #ebe5d8;
+  --signal: #d9541e;
+  --on-signal: #141210;
+  --signal-text: #9c3a0e;
+  --blueprint: #2b518f;
+  --on-blueprint: #ffffff;
+  --moss: #4d6a2e;
+  --on-moss: #ffffff;
+  --bloom: #b8235a;
+  --on-bloom: #ffffff;
+  --focus: #2b518f;
+}
+[data-theme="dark"] {
+  --surface-000: #12110f;
+  --surface-100: #1b1916;
+  --surface-200: #25221e;
+  --line: #332f29;
+  --line-strong: #777061;
+  --grid-dot: #2f2b25;
+  --ink: #ece6d9;
+  --ink-muted: #a8a093;
+  --ink-inverse: #12110f;
+  --signal: #e8662f;
+  --on-signal: #12110f;
+  --signal-text: #f28d60;
+  --blueprint: #8eaee6;
+  --on-blueprint: #12110f;
+  --moss: #9fbd78;
+  --on-moss: #12110f;
+  --bloom: #e0608f;
+  --on-bloom: #12110f;
+  --focus: #8eaee6;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+  --container: 1200px;
+  --measure: 680px;
+  --gutter: 24px;
+  --border-width: 1px;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-dot: "Doto", "Geist Mono", ui-monospace, monospace;
+  --font-stretch: "Anybody", "Geist", ui-sans-serif, sans-serif;
+  --font-spec: "Martian Mono", "Geist Mono", ui-monospace, monospace;
+  --font-ink: "Bricolage Grotesque", "Geist", ui-sans-serif, sans-serif;
+}
+.display-xl { font-family: var(--font-sans); font-size: 88px; line-height: 0.95; font-weight: 600; letter-spacing: -0.035em; }
+.display { font-family: var(--font-sans); font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -0.03em; }
+.feature-dot { font-family: var(--font-dot); font-size: 64px; line-height: 0.95; font-weight: 900; letter-spacing: -0.01em; }
+.feature-stretch { font-family: var(--font-stretch); font-size: 56px; line-height: 0.9; font-weight: 800; letter-spacing: -0.03em; }
+.feature-spec { font-family: var(--font-spec); font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.05em; }
+.feature-ink { font-family: var(--font-ink); font-size: 72px; line-height: 0.9; font-weight: 800; letter-spacing: -0.015em; }
+.h1 { font-family: var(--font-sans); font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.025em; }
+.h2 { font-family: var(--font-sans); font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em; }
+.h3 { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.lede { font-family: var(--font-sans); font-size: 20px; line-height: 30px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 17px; line-height: 28px; font-weight: 400; }
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 21px; font-weight: 400; }
+.label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; }
+.meta { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+.code { font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 400; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Doto"; src: url("fonts/Doto-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Anybody"; src: url("fonts/Anybody-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("fonts/MartianMono-Variable.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/BricolageGrotesque-Variable.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }

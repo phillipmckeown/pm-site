@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Filter from '../../components/Filter.astro';
+import { getProjects } from '../../lib/site';
+
+const items = [...(await getProjects('project')), ...(await getProjects('passion'))];
+---
+<Base title="Projects" current="projects" description="Side projects Phillip McKeown builds outside the day job, and the riding, trails and community work he cares about.">
+  <div class="site-container site-intro">
+    <span class="pm-label" style="color: var(--signal-text);">02 / PROJECTS</span>
+    <h1 class="display">Projects</h1>
+    <p class="lede">Side projects I build or organize outside the day job, and the riding, trails and community work I care about.</p>
+    <Filter name="Filter projects" target="#project-grid" attr="data-category"
+      options={[{ label: 'Side projects', value: 'project' }, { label: 'Passions', value: 'passion' }]} />
+  </div>
+  <div class="site-container" style="padding-top: var(--space-12);">
+    <div class="site-cards" id="project-grid">{items.map((p) => <ProjectCard project={p} />)}</div>
+  </div>
+</Base>

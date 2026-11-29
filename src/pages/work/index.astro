@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import PostRow from '../../components/PostRow.astro';
+import Filter from '../../components/Filter.astro';
+import { getProjects, getPosts } from '../../lib/site';
+
+const work = await getProjects('work');
+const posts = await getPosts();
+---
+<Base title="Work" current="work" description="Case studies, curriculum and teaching tools from Phillip McKeown's courses at Madison College.">
+  <div class="site-container site-intro">
+    <span class="pm-label" style="color: var(--blueprint);">01 / WORK</span>
+    <h1 class="display">Work</h1>
+    <p class="lede">Case studies, curriculum and teaching tools from my courses at Madison College, plus what I write about the work.</p>
+  </div>
+
+  {work.length > 0 && (
+    <section class="site-container site-section">
+      <SectionHeader index="01 / CASE STUDIES AND CURRICULUM" tone="work" title={`${work.length} ${work.length === 1 ? 'piece' : 'pieces'}`} />
+      <div class="site-cards">{work.map((p) => <ProjectCard project={p} />)}</div>
+    </section>
+  )}
+
+  <section class="site-container site-section">
+    <SectionHeader index="02 / WRITING" tone="work" title="Essays, notes and curriculum write-ups" />
+    <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+      <Filter name="Filter writing" target="#writing-list" attr="data-type"
+        options={[{ label: 'Essay', value: 'Essay' }, { label: 'Curriculum', value: 'Curriculum' }, { label: 'Note', value: 'Note' }]} />
+      <div class="site-list" id="writing-list">{posts.map((p) => <PostRow post={p} showDek />)}</div>
+    </div>
+  </section>
+</Base>

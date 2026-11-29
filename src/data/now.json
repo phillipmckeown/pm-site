@@ -1,0 +1,7 @@
+[
+  { "id": "2026-11-teaching", "date": "NOV 2026", "lead": "Teaching Intro to UX and Portfolio Studio.", "text": "Both sections run through the fall term.", "status": "In progress" },
+  { "id": "2026-11-spmtb", "date": "NOV 2026", "lead": "Designing spring race-season graphics for SPMTB.", "text": "New pieces built on the team templates.", "status": "In progress" },
+  { "id": "2026-11-reading", "date": "NOV 2026", "lead": "Reading The Design of Everyday Things, again.", "text": "This time next to the Intro to UX readings.", "status": "In progress" },
+  { "id": "2026-11-syllabus", "date": "NOV 2026", "lead": "Published an essay on syllabus design.", "text": "It is on the Work page.", "status": "Shipped" },
+  { "id": "2026-10-intro-ux", "date": "OCT 2026", "lead": "Rebuilt Intro to UX around one semester-long project.", "text": "Five checkpoints and one client.", "status": "Shipped" }
+]
